@@ -1,0 +1,6 @@
+# Colab installs a matched torch and torchaudio pair in requirements-colab.txt.
+qwen-tts==0.1.1
+funasr==1.4.30
+openai-whisper==20250625
+soundfile>=0.12.1
+scipy>=1.10

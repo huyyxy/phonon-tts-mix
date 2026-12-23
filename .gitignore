@@ -1,0 +1,22 @@
+.venv/
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.ruff_cache/
+.DS_Store
+dist/
+runs/
+*.safetensors
+*.pt
+
+# Local datasets, secrets and session-specific Colab helpers
+/corpus/
+.env
+.env.*
+*.pem
+*.key
+/scripts/backup_speech.py
+/scripts/colab_speech.py
+/scripts/drive_audio.sh
+/scripts/preview_speech.py

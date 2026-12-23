@@ -1,0 +1,27 @@
+{
+  "synthesis": {
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "speakers": ["Uncle_Fu", "Serena"],
+    "instruct": "请用专业新闻播音员的风格自然朗读，语气平稳，语速适中，发音清晰。英文用标准美式英语，中英文切换自然。",
+    "seed": 2026,
+    "batch_size": 4,
+    "shard_size": 128,
+    "commit_size": 16,
+    "generation": {
+      "max_new_tokens": 192,
+      "do_sample": true,
+      "temperature": 0.85,
+      "top_p": 0.95
+    }
+  },
+  "quality": {
+    "sensevoice": "FunAudioLLM/SenseVoiceSmall",
+    "whisper": "large-v3",
+    "batch_size": 4,
+    "max_error_rate": 0.05,
+    "min_seconds": 3.0,
+    "max_seconds": 12.0,
+    "silence_dbfs": -45.0,
+    "max_silence_seconds": 1.2
+  }
+}

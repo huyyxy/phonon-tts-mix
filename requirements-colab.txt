@@ -1,0 +1,8 @@
+-r requirements.txt
+-r requirements-audio.txt
+torchaudio==2.8.0
+transformers==4.57.3
+huggingface-hub>=0.34,<1
+# Include the utilities imported by the ASR / TTS packages.
+setuptools<81
+packaging

@@ -1,0 +1,7 @@
+# Isolated Linux / Colab environment, Python 3.12
+torch==2.8.0
+moshi==0.2.13
+numpy==1.26.4
+soundfile==0.13.1
+sentencepiece==0.2.1
+ijson>=3.3,<4
