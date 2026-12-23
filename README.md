@@ -14,7 +14,7 @@ python3 scripts/package.py
 
 1. 将 `dist/mini-phonon.zip` 放入「我的云端硬盘 / Mini-Phonon」，用 Colab 打开 [colab_pipeline.ipynb](notebooks/colab_pipeline.ipynb)。仅上传 Notebook 也可以，第二节会提示选择项目包。
 2. 选 GPU 运行时，保持 `MODE="pilot"`、`START="auto"`，依次运行并授权挂载 Drive。试跑从 [40 句原创文稿](examples/pilot.jsonl) 开始，实际调用 Qwen 和 ASR。试跑最多训练 10 步，只检查链路。请先调低音量，注意区分第 4 节的教师原音和第 8 节的学生模型试听。
-3. 正式批次按 [文本导入说明](docs/sources.md) 备好 UTF-8 转写，放在 `Mini-Phonon/sources/{zh,en,mix,hard}/`。或使用单个 `Mini-Phonon/sources/corpus.jsonl`。每行一个对象，例如 `{"category":"mix","text":"请把这次 design review 的会议记录发给所有参与项目的同事。","source":"rewrites"}`。项目包不含正式语料、音频或模型权重。
+3. 正式批次可直接将仓库中的 [14 万句文字语料](data/corpus.jsonl) 复制到 Drive 的 `Mini-Phonon/sources/corpus.jsonl`。如需使用自己的语料，按 [文本导入说明](docs/sources.md) 备好 UTF-8 转写，放在 `Mini-Phonon/sources/{zh,en,mix,hard}/`。或使用单个 `Mini-Phonon/sources/corpus.jsonl`。每行一个对象，例如 `{"category":"mix","text":"请把这次 design review 的会议记录发给所有参与项目的同事。","source":"rewrites"}`。Colab 项目包不含正式语料、音频或模型权重。
 4. 切换 `MODE="full"`，设置 `FULL_COUNT` 为 120,000–150,000 范围内 40 的倍数，默认 140,000。需有足量去重后、预估时长合适的候选句，中文 40%、英文 35%、混读 20%、难点专项 5%。每类按预估时长配对后各分配一半给男女声。第 5 节显示**通过质检后**的时数与分布。200–300 小时是目标，具体取决于语速、句长和通过率。
 5. 重连时保留相同的模式和 `RUN_NAME`，重新运行。若只想试听，选 `START="infer"`。变更文稿、音色、分词器或模型配置时换一个批次名。不要同时开启两个写入同一批次的运行时。
 
@@ -81,4 +81,4 @@ python scripts/package.py
 
 ## 许可证
 
-本仓库代码采用 [MIT 许可证](LICENSE)。外部模型、权重和数据集各自遵循其原有许可。请自行准备有权使用的正式语料。
+本仓库代码采用 [MIT 许可证](LICENSE)。外部模型、权重和数据集各自遵循其原有许可。
